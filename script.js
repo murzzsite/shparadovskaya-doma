@@ -29,14 +29,6 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/J3XD67WMRH'
   $$('a', nav).forEach(a => a.addEventListener('click', closeNav));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
 
-  /* ---------- рисунок дома в hero ---------- */
-  $$('#heroHouse .hh-line, #heroHouse .hh-ground, #heroHouse .hh-tree path, #heroHouse .hh-sun circle').forEach((n, i) => {
-    let len = 900;
-    try { len = Math.ceil(n.getTotalLength()) + 2; } catch (e) { /* ok */ }
-    n.style.setProperty('--len', len);
-    n.style.setProperty('--i', i);
-  });
-
   /* ---------- сцена: генплан двух посёлков ---------- */
   const plan = $('#plan');
   const svg = $('#planSvg');
@@ -47,7 +39,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/J3XD67WMRH'
   const roadLen = road.getTotalLength();
   road.style.strokeDasharray = roadLen;
 
-  // Телятьево: 5 x 4 участков. Заселено 12 из 20 = 60%.
+  // Телятьево: 5 x 4 участков. Заселено 16 из 20 = 80%.
   const rowsT = [314, 366, 440, 492];
   const plotsT = [];
   rowsT.forEach(y => { for (let c = 0; c < 5; c++) plotsT.push({ x: 56 + c * 76, y, w: 56, h: 48 }); });
@@ -56,11 +48,11 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/J3XD67WMRH'
   const houses = [];
   order.forEach((p, i) => {
     el('rect', { class: 'plot', x: p.x, y: p.y, width: p.w, height: p.h, rx: 2 }, gT);
-    if (i < 12) {
+    if (i < 16) {
       const g = el('g', { class: 'house' }, gT);
       el('rect', { x: p.x + 10, y: p.y + 24, width: 36, height: 20 }, g);
       el('path', { d: `M${p.x + 5} ${p.y + 26} L${p.x + 28} ${p.y + 6} L${p.x + 51} ${p.y + 26} Z` }, g);
-      houses.push({ g, t0: 0.05 + i * 0.018 });
+      houses.push({ g, t0: 0.05 + i * 0.0135 });
     }
   });
 
@@ -105,7 +97,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/J3XD67WMRH'
     pLabel.style.setProperty('--k', kp);
     zoneB.style.opacity = p > 0.34 ? 1 : 0;
     legend.style.opacity = p > 0.64 || reduce ? 1 : 0;
-    pctEl.textContent = Math.round(60 * clamp((p - 0.05) / 0.24));
+    pctEl.textContent = Math.round(80 * clamp((p - 0.05) / 0.24));
     $('.plan__stick').style.setProperty('--prog', p.toFixed(3));
     const s = p < 0.34 ? 0 : p < 0.67 ? 1 : 2;
     if (s !== activeStep) {

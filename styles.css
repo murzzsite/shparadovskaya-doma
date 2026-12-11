@@ -69,20 +69,18 @@ h3{font-size:clamp(20px,2vw,24px)}
 .lede{font-size:clamp(18px,1.6vw,21px);max-width:34em;color:var(--ink-2);margin-bottom:32px}
 .hero__cta{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
 .hero__art{margin:0}
-.hero__art svg{width:100%;height:auto;display:block;overflow:visible}
-.hero__art figcaption{font-size:13px;color:var(--ink-2);margin-top:6px;text-align:right}
-#heroHouse .hh-line,#heroHouse .hh-roof,#heroHouse .hh-ground,#heroHouse .hh-tree path,#heroHouse .hh-sun circle{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-#heroHouse .hh-roof{fill:var(--brick);stroke:var(--ink)}
-#heroHouse .hh-roof--b{fill:var(--paper-2)}
-#heroHouse .hh-sun circle{stroke:var(--brick);stroke-width:2.5}
-#heroHouse .hh-dot{fill:var(--ink)}
-#heroHouse .hh-tree path{stroke:var(--moss)}
-.js #heroHouse .hh-line,.js #heroHouse .hh-ground,.js #heroHouse .hh-tree path,.js #heroHouse .hh-sun circle{stroke-dasharray:var(--len,900);stroke-dashoffset:var(--len,900);animation:draw 1.6s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i,0)*90ms + .2s)}
-.js #heroHouse .hh-roof{opacity:0;transform:translateY(-14px);animation:pop .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:.9s}
-.js #heroHouse .hh-roof--b{animation-delay:1.15s}
-.js #heroHouse .hh-dot{opacity:0;animation:pop .4s forwards 1.8s}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes pop{to{opacity:1;transform:none}}
+.hero__art img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--ink)}
+.hero__art figcaption{font-size:13px;color:var(--ink-2);margin-top:8px;text-align:right}
+
+/* фото */
+.photos{padding-top:0}
+.gal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
+.gal a{display:block;text-decoration:none}
+.gal figure{margin:0}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:var(--paper-2)}
+.gal figcaption{font-size:14px;line-height:1.4;color:var(--ink-2);margin-top:8px}
+.gal__note{font-size:13px;color:var(--ink-2);margin:22px 0 0}
+@media (max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.gal figcaption{font-size:12.5px;margin-top:6px}}
 
 .facts{display:grid;grid-template-columns:repeat(3,1fr);margin:clamp(40px,6vw,80px) 0 0;border-top:1px solid var(--ink);padding:0}
 .facts>div{padding:22px 24px 26px 0}
@@ -296,7 +294,6 @@ input:focus-visible+.box{outline:3px solid #E7A07F;outline-offset:3px}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .js #heroHouse *{animation:none!important;stroke-dashoffset:0!important;opacity:1!important;transform:none!important}
   .panel.is-on{animation:none}
   .plan{height:auto}
   .plan__stick{position:static;height:auto;min-height:0;padding-bottom:48px}
