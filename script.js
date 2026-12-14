@@ -29,6 +29,20 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/J3XD67WMRH'
   $$('a', nav).forEach(a => a.addEventListener('click', closeNav));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
 
+  /* ---------- заголовки: длинное слово не переносится по буквам ---------- */
+  const heads = $$('h1, h2, h3, .panel__big');
+  const fitHeads = () => heads.forEach(h => {
+    h.style.fontSize = '';
+    h.style.overflowWrap = 'normal';
+    let size = parseFloat(getComputedStyle(h).fontSize);
+    while (h.clientWidth && h.scrollWidth > h.clientWidth && size > 18) h.style.fontSize = --size + 'px';
+    h.style.overflowWrap = '';
+  });
+  fitHeads();
+  if (document.fonts) document.fonts.ready.then(fitHeads);
+  addEventListener('resize', fitHeads);
+  $$('.forwho__tabs [role=tab]').forEach(t => t.addEventListener('click', () => requestAnimationFrame(fitHeads)));
+
   /* ---------- сцена: генплан двух посёлков ---------- */
   const plan = $('#plan');
   const svg = $('#planSvg');

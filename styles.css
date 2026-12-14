@@ -26,7 +26,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-text);font-size:17px;line-height:1.6;overflow-x:hidden}
 img,svg{max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:var(--font-display);font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
 p{margin:0 0 1em}
 :focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;z-index:100;border-radius:8px}
@@ -195,6 +195,7 @@ input:focus-visible+.box{outline:3px solid #E7A07F;outline-offset:3px}
 /* гайд */
 .guide__grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,6vw,90px);align-items:center}
 .guide h2{font-size:clamp(28px,3.8vw,48px)}
+.faq h2{font-size:clamp(30px,3.4vw,44px)}
 .guide__cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
 .traps{list-style:none;margin:0;padding:0;counter-reset:t;border-left:2px solid var(--ink)}
 .traps li{counter-increment:t;padding:13px 0 13px 22px;font-family:var(--font-display);font-size:clamp(18px,1.8vw,22px);position:relative;border-bottom:1px solid var(--line)}
