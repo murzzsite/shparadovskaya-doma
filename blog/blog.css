@@ -90,5 +90,8 @@
   .b-home { padding: 56px 0; }
 }
 
+.blog { --ff-head: var(--font-display, Georgia, serif); }
+@media (max-width: 640px) { .b-table table { table-layout: fixed; font-size: 13px; } .b-table th, .b-table td { white-space: normal; overflow-wrap: anywhere; padding: 8px; } }
+
 /* тема сайта */
 :root{--b-accent:var(--brick);--b-surface:var(--card);--b-ink:var(--ink);--b-soft:var(--ink-2);--b-line:var(--line);--b-accent-soft:color-mix(in srgb, var(--mk-accent) 10%, #ffffff);--b-bg:var(--paper);--b-text:var(--ink)}

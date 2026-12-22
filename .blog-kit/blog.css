@@ -89,3 +89,6 @@
   .b-cta { padding: 24px 20px; }
   .b-home { padding: 56px 0; }
 }
+
+.blog { --ff-head: var(--font-display, Georgia, serif); }
+@media (max-width: 640px) { .b-table table { table-layout: fixed; font-size: 13px; } .b-table th, .b-table td { white-space: normal; overflow-wrap: anywhere; padding: 8px; } }
