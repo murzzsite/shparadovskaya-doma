@@ -43,13 +43,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/J3XD67WMRH'
   addEventListener('resize', fitHeads);
   $$('.forwho__tabs [role=tab]').forEach(t => t.addEventListener('click', () => requestAnimationFrame(fitHeads)));
 
-  /* ---------- свой счётчик посещений ---------- */
-  try {
-    const u = 'https://lead-relay.leestygpt.workers.dev/hit';
-    const d = JSON.stringify({ s: 'shparadovskaya-doma', p: location.pathname || '/', r: document.referrer });
-    if (navigator.sendBeacon) navigator.sendBeacon(u, d);
-    else fetch(u, { method: 'POST', body: d, keepalive: true, mode: 'no-cors' });
-  } catch (e) { /* ok */ }
+
 
   if (!$('#plan') || !$('#planSvg')) return;
 
@@ -248,14 +242,5 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/J3XD67WMRH'
     history.replaceState(null, '', id);
   }));
 
-  /* ---------- cookie ---------- */
-  const ck = $('#cookie');
-  let seen = false;
-  try { seen = localStorage.getItem('cookie_ok') === '1'; } catch (e) { /* ok */ }
-  if (!seen) ck.hidden = false;
-  $('#cookieOk').addEventListener('click', () => {
-    ck.hidden = true;
-    try { localStorage.setItem('cookie_ok', '1'); } catch (e) { /* ok */ }
-  });
 
 })();
