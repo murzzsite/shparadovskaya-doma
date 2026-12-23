@@ -1,7 +1,15 @@
 {
   "site": "https://murzzsite.github.io/shparadovskaya-doma",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "awaiting": [
+    {
+      "slug": "chto-sravnit-pri-osmotre-zagorodnyh-domov",
+      "path": "articles/chto-sravnit-pri-osmotre-zagorodnyh-domov.md",
+      "title": "Как сравнить два загородных дома после показа",
+      "description": "После нескольких показов детали домов легко перепутать. Удобнее фиксировать параметры каждого объекта по одному списку, чтобы выбирать с учётом будущего образа жизни.",
+      "reading_time": "2 мин чтения",
+      "preview_url": "https://murzzsite.github.io/shparadovskaya-doma/blog/preview/eafb21307c86/chto-sravnit-pri-osmotre-zagorodnyh-domov/"
+    },
     {
       "slug": "kak-vybrat-zagorodny-dom",
       "path": "articles/kak-vybrat-zagorodny-dom.md",
