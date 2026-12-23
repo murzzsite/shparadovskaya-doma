@@ -19,7 +19,7 @@
   "ctaUrl": "/#lead",
   "disclaimer": "",
   "telegramNotify": false,
-  "cadenceDays": 7,
+  "cadenceDays": 3,
   "homeLatest": 3,
   "staticPages": [
     "/",
