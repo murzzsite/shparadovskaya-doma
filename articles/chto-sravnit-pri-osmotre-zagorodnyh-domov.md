@@ -5,7 +5,8 @@ slug: chto-sravnit-pri-osmotre-zagorodnyh-domov
 h1: "Как сравнить два загородных дома после показа"
 category: "Загородная недвижимость"
 author: "Телятьево и Бараново"
-status: draft
+status: published
+date: 2026-12-28
 notified: false
 ---
 
